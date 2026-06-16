@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarot Sophia | เว็บไซต์ฝึกพยากรณ์และบันทึกไพ่ยิปซี</title>
+    <meta name="description" content="ฝึกฝนการอ่านไพ่ยิปซี Major Arcana 22 ใบ บันทึกคำพยากรณ์ส่วนตัว และเล่นเกมทายไพ่เพื่อเรียนรู้อย่างรวดเร็ว">
+    
+    <!-- ฟอนต์ Google Fonts: Sarabun (ไทยหลัก) และ Cinzel (อังกฤษสายมู) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Sarabun:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome สำหรับไอคอนตกแต่ง -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- ลิงก์ CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- พื้นหลังเนบิวลาดาววิบวับ -->
+    <div class="stars-bg"></div>
+    <div class="twinkle-stars"></div>
+    <div class="nebula-bg"></div>
+
+    <!-- แถบนำทางด้านบน (Header/Nav) -->
+    <nav class="nav-bar">
+        <div class="nav-logo">
+            <span class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            <span class="logo-text">TAROT SOPHIA</span>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item active" data-target="spread-section">
+                <i class="fa-solid fa-circle-nodes"></i><span>ทำนายไพ่</span>
+            </li>
+            <li class="nav-item" data-target="journal-section">
+                <i class="fa-solid fa-book-bookmark"></i><span>สมุดบันทึก</span>
+            </li>
+            <li class="nav-item" data-target="study-section">
+                <i class="fa-solid fa-graduation-cap"></i><span>คลังความรู้</span>
+            </li>
+            <li class="nav-item" data-target="quiz-section">
+                <i class="fa-solid fa-gamepad"></i><span>ฝึกจำไพ่</span>
+            </li>
+        </ul>
+        <div class="nav-mobile-btn" id="mobileNavBtn">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- คอนเทนเนอร์หลักของแอปพลิเคชัน (SPA Sections) -->
+    <main class="main-container">
+
+        <!-- 1. หน้ากระดานทำนายไพ่ (Spread Section) -->
+        <section id="spread-section" class="app-section active-section">
+            <div class="section-header">
+                <h2>เลือกรูปแบบการแผ่ไพ่ (Choose Tarot Spread)</h2>
+                <p>เลือกสเปรดไพ่ที่ต้องการสำหรับการพยากรณ์ นึกถึงคำถามในใจ แล้วเริ่มทำการจับไพ่</p>
+            </div>
+
+            <!-- การเลือกสเปรด -->
+            <div class="spread-selectors">
+                <div class="spread-btn-card active" data-spread="daily">
+                    <div class="spread-card-icon"><i class="fa-solid fa-moon"></i></div>
+                    <h3>ไพ่รายวัน (1 ใบ)</h3>
+                    <p>เช็กแนวโน้มทั่วไป คำเตือน หรือคำตอบด่วนสำหรับวันนี้</p>
+                </div>
+                <div class="spread-btn-card" data-spread="three-cards">
+                    <div class="spread-card-icon"><i class="fa-solid fa-arrows-left-right-to-line"></i></div>
+                    <h3>อดีต ปัจจุบัน อนาคต (3 ใบ)</h3>
+                    <p>วิเคราะห์เส้นทาง พัฒนาการของเรื่องราว หรือเรื่องความรัก/งาน</p>
+                </div>
+                <div class="spread-btn-card" data-spread="choice">
+                    <div class="spread-card-icon"><i class="fa-solid fa-code-branch"></i></div>
+                    <h3>ทางเลือกคู่ขนาน (3 ใบ)</h3>
+                    <p>เปรียบเทียบทางเลือก A, ทางเลือก B และไพ่คำแนะนำ</p>
+                </div>
+                <div class="spread-btn-card" data-spread="celtic-cross">
+                    <div class="spread-card-icon"><i class="fa-solid fa-star-of-david"></i></div>
+                    <h3>เซลติกครอส (10 ใบ)</h3>
+                    <p>สเปรดมาตรฐานระดับลึก วิเคราะห์ตัวตน อุปสรรค และผลลัพธ์รอบด้าน</p>
+                </div>
+            </div>
+
+            <!-- พื้นที่บอร์ดทำนาย -->
+            <div class="reading-board-container">
+                
+                <!-- ซ้าย: กองไพ่และการสั่งการ -->
+                <div class="board-controls">
+                    <div class="deck-area">
+                        <div class="mystic-deck" id="mysticDeck" title="คลิกเพื่อสับและจั่วไพ่">
+                            <div class="deck-card shadow-1"></div>
+                            <div class="deck-card shadow-2"></div>
+                            <div class="deck-card shadow-3"></div>
+                            <div class="deck-card top-deck-card">
+                                <div class="deck-card-inner">
+                                    <div class="deck-back-design"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="deck-status" id="deckStatus">ไพ่ในสำรับเหลือ 22 ใบ</div>
+                    </div>
+                    <div class="board-action-buttons">
+                        <button class="btn btn-primary" id="shuffleBtn">
+                            <i class="fa-solid fa-arrows-spin"></i> สับไพ่ในสำรับ
+                        </button>
+                        <button class="btn btn-secondary" id="resetBoardBtn">
+                            <i class="fa-solid fa-rotate-left"></i> ล้างกระดาน
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ขวา: บอร์ดวางไพ่ตามสเปรด -->
+                <div class="board-layout" id="boardLayout">
+                    <!-- โครงสร้างไพ่สเปรดต่างๆ จะแสดงและถูกเรนเดอร์โดย JS -->
+                </div>
+                
+            </div>
+
+            <!-- กล่องฟอร์มเขียนบันทึกคำทำนาย (จะเปิดเมื่อหงายไพ่ครบ) -->
+            <div class="prediction-form-panel" id="predictionFormPanel">
+                <div class="panel-header">
+                    <h3><i class="fa-solid fa-pen-nib"></i> สมุดบันทึกการฝึกพยากรณ์</h3>
+                    <span class="panel-sub">บันทึกความเข้าใจของคุณเพื่อใช้วัดระดับการพัฒนาและความแม่นยำในอนาคต</span>
+                </div>
+                <form id="predictionJournalForm">
+                    <div class="form-group">
+                        <label for="journalQuestion">คำถามที่อธิษฐานถามไพ่ :</label>
+                        <input type="text" id="journalQuestion" required placeholder="ตัวอย่าง: แนวโน้มเรื่องความรักกับคนที่เพิ่งเริ่มคุยในสัปดาห์นี้จะเป็นอย่างไร?">
+                    </div>
+                    <div class="form-group">
+                        <label for="journalNotes">ความรู้สึกและคำตีความของคุณตามหน้าไพ่ :</label>
+                        <textarea id="journalNotes" rows="4" required placeholder="พิมพ์การแปลผลและความคิดของคุณตามตำแหน่งไพ่แต่ละใบที่จับได้..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-gold btn-full">
+                        <i class="fa-solid fa-bookmark"></i> บันทึกลงสมุดประวัติพยากรณ์
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 2. หน้าสมุดบันทึกประวัติ (Journal Section) -->
+        <section id="journal-section" class="app-section">
+            <div class="section-header">
+                <h2>บันทึกประวัติการฝึกทำนาย (My Prediction Logs)</h2>
+                <p>รวมรายการพยากรณ์ที่คุณบันทึกไว้ กลับมาตรวจสอบความถูกต้อง ทบทวนและบันทึกฟีดแบ็กจริง</p>
+            </div>
+
+            <!-- ตัวกรองบันทึก -->
+            <div class="journal-filter-wrapper">
+                <div class="journal-search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="journalSearch" placeholder="ค้นหาคำถาม หรือผลไพ่...">
+                </div>
+                <div class="journal-stats">
+                    <span>จำนวนการทายทั้งหมด: <strong id="statTotal">0</strong> ครั้ง</span> |
+                    <span>ความแม่นยำ: <strong id="statAccuracy">0%</strong></span>
+                </div>
+            </div>
+
+            <!-- รายการประวัติ -->
+            <div class="journal-list" id="journalList">
+                <!-- รายการบันทึกย้อนหลังจะเรนเดอร์โดย JS -->
+            </div>
+        </section>
+
+        <!-- 3. หน้าคลังความรู้ไพ่ (Study Guide Section) -->
+        <section id="study-section" class="app-section">
+            <div class="section-header">
+                <h2>คลังความรู้และพจนานุกรมไพ่ Major Arcana ทั้ง 22 ใบ</h2>
+                <p>ศึกษาความหมายอย่างเจาะลึกทั้งเรื่องความรัก การงาน การเงิน และคำแนะนำของไพ่แต่ละใบ</p>
+            </div>
+
+            <!-- ตัวกรองการเรียนรู้ -->
+            <div class="study-filters">
+                <div class="search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="studySearch" placeholder="ค้นหาชื่อไพ่ หรือคำสำคัญ (เช่น โชคดี, เสียใจ)...">
+                </div>
+                <div class="element-filters" id="elementFilters">
+                    <button class="filter-tab active" data-element="all">ทั้งหมด</button>
+                    <button class="filter-tab" data-element="ไฟ"><i class="fa-solid fa-fire text-fire"></i> ธาตุไฟ</button>
+                    <button class="filter-tab" data-element="ดิน"><i class="fa-solid fa-mountain text-earth"></i> ธาตุดิน</button>
+                    <button class="filter-tab" data-element="ลม"><i class="fa-solid fa-wind text-air"></i> ธาตุลม</button>
+                    <button class="filter-tab" data-element="น้ำ"><i class="fa-solid fa-droplet text-water"></i> ธาตุน้ำ</button>
+                </div>
+            </div>
+
+            <!-- ตารางแสดงไพ่การ์ด -->
+            <div class="study-grid" id="studyGrid">
+                <!-- ถูกเรนเดอร์โดย JS -->
+            </div>
+        </section>
+
+        <!-- 4. หน้าเกมฝึกจำไพ่ (Quiz Section) -->
+        <section id="quiz-section" class="app-section">
+            <div class="section-header">
+                <h2>เกมฝึกจำความหมายไพ่ (Major Arcana Memory Trainer)</h2>
+                <p>ท้าทายสติปัญญาของคุณด้วยแบบทดสอบเพื่อฝึกจำความหมายไพ่ทั้ง 22 ใบอย่างรวดเร็วและแม่นยำ</p>
+            </div>
+
+            <!-- เมนูเริ่มต้นควิซ -->
+            <div class="quiz-container-box glass-panel" id="quizStartPanel">
+                <div class="quiz-intro">
+                    <div class="quiz-intro-icon"><i class="fa-solid fa-brain-circuit"></i></div>
+                    <h3>คุณจำความหมายไพ่ได้แม่นยำแค่ไหน?</h3>
+                    <p>แบบทดสอบมีทั้งหมด 10 ข้อ โดยระบบจะสุ่มคำถามจากความหมายไพ่ชุด Major Arcana 22 ใบ เลือกโหมดที่ต้องการแล้วมาเริ่มทดสอบกันเลย!</p>
+                </div>
+                <div class="quiz-mode-selectors">
+                    <button class="btn btn-primary quiz-mode-btn" data-mode="card-to-keyword">
+                        <i class="fa-solid fa-eye"></i> ทายคำสำคัญจากหน้าไพ่ (Card &rarr; Meaning)
+                    </button>
+                    <button class="btn btn-secondary quiz-mode-btn" data-mode="keyword-to-card">
+                        <i class="fa-solid fa-list-check"></i> ทายชื่อไพ่จากคำสำคัญ (Meaning &rarr; Card)
+                    </button>
+                </div>
+            </div>
+
+            <!-- หน้าขณะทำข้อสอบ -->
+            <div class="quiz-container-box glass-panel hide" id="quizActivePanel">
+                <div class="quiz-progress-bar">
+                    <div class="quiz-progress-fill" id="quizProgressFill" style="width: 10%;"></div>
+                </div>
+                <div class="quiz-header">
+                    <span class="quiz-q-num" id="quizQuestionNum">ข้อที่ 1 / 10</span>
+                    <span class="quiz-score" id="quizScoreTracker">คะแนนสะสม: 0</span>
+                </div>
+                
+                <!-- ส่วนคำถาม -->
+                <div class="quiz-question-area" id="quizQuestionArea">
+                    <!-- ข้อความหรือไพ่จำลองจะอยู่ตรงนี้ -->
+                </div>
+
+                <!-- ส่วนตัวเลือกตอบ -->
+                <div class="quiz-options-list" id="quizOptionsList">
+                    <!-- ตัวเลือก 4 ปุ่ม -->
+                </div>
+
+                <div class="quiz-footer">
+                    <button class="btn btn-gold hide" id="quizNextBtn">
+                        ถัดไป <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- หน้าสรุปคะแนนควิซ -->
+            <div class="quiz-container-box glass-panel hide" id="quizResultPanel">
+                <div class="quiz-score-circle">
+                    <div class="score-number" id="quizFinalScore">0</div>
+                    <div class="score-label">เต็ม 10 คะแนน</div>
+                </div>
+                <h3 class="result-title" id="quizResultTitle">ยอดเยี่ยมมาก!</h3>
+                <p class="result-feedback" id="quizResultFeedback">คุณเริ่มจดจำความหมายและอารมณ์ของไพ่ทาโรต์ได้อย่างแม่นยำแล้ว ฝึกฝนสม่ำเสมอจะช่วยให้ทำนายได้คล่องแคล่วยิ่งขึ้น</p>
+                <div style="margin-top: 30px;">
+                    <button class="btn btn-primary" id="quizRestartBtn">
+                        <i class="fa-solid fa-rotate-left"></i> เล่นอีกรอบ
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal รายละเอียดไพ่เจาะลึก (Expanded Card Modal) -->
+    <div class="modal" id="cardDetailModal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalCloseBtn">&times;</span>
+            <div class="modal-body-layout">
+                
+                <!-- ซ้าย: หน้าการ์ดโมเดลสวยๆ -->
+                <div class="modal-card-visual">
+                    <div class="modal-tarot-card">
+                        <div class="modal-card-border">
+                            <span class="modal-card-num" id="modalCardNum">I</span>
+                            <div class="modal-card-icon" id="modalCardIcon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                            <div>
+                                <h3 class="modal-card-name-en" id="modalCardNameEn">THE MAGICIAN</h3>
+                                <div class="modal-card-name-th" id="modalCardNameTh">เดอะ เมจิเชียน / พ่อมด</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ขวา: รายละเอียดข้อเขียนคำทำนาย -->
+                <div class="modal-card-details">
+                    <div class="modal-details-header">
+                        <span class="modal-tag element-tag" id="modalElementTag">ธาตุลม</span>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h4><i class="fa-solid fa-key text-gold"></i> คำสำคัญ (Keywords)</h4>
+                        <div class="modal-keywords-row">
+                            <span class="meaning-badge badge-upright">ปกติ</span>
+                            <span id="modalUprightKeywords">...</span>
+                        </div>
+                        <div class="modal-keywords-row" style="margin-top: 5px;">
+                            <span class="meaning-badge badge-reversed">กลับหัว</span>
+                            <span id="modalReversedKeywords">...</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-tabs">
+                        <button class="tab-btn active" data-tab="tab-general">ความหมายทั่วไป</button>
+                        <button class="tab-btn" data-tab="tab-love">ด้านความรัก</button>
+                        <button class="tab-btn" data-tab="tab-career">การงานและการเงิน</button>
+                    </div>
+
+                    <div class="tab-contents">
+                        <!-- ทั่วไป -->
+                        <div class="tab-pane active-pane" id="tab-general">
+                            <div class="pane-item">
+                                <span class="meaning-badge badge-upright">ทิศทางปกติ (Upright)</span>
+                                <p id="modalGenUpright">...</p>
+                            </div>
+                            <div class="pane-item">
+                                <span class="meaning-badge badge-reversed">กลับหัว (Reversed)</span>
+                                <p id="modalGenReversed">...</p>
+                            </div>
+                        </div>
+                        <!-- ความรัก -->
+                        <div class="tab-pane" id="tab-love">
+                            <div class="pane-item">
+                                <span class="meaning-badge badge-upright">ทิศทางปกติ (Upright)</span>
+                                <p id="modalLoveUpright">...</p>
+                            </div>
+                            <div class="pane-item">
+                                <span class="meaning-badge badge-reversed">กลับหัว (Reversed)</span>
+                                <p id="modalLoveReversed">...</p>
+                            </div>
+                        </div>
+                        <!-- งาน/เงิน -->
+                        <div class="tab-pane" id="tab-career">
+                            <div class="pane-item">
+                                <span class="meaning-badge badge-upright">ทิศทางปกติ (Upright)</span>
+                                <p id="modalCareerUpright">...</p>
+                            </div>
+                            <div class="pane-item">
+                                <span class="meaning-badge badge-reversed">กลับหัว (Reversed)</span>
+                                <p id="modalCareerReversed">...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section advice-box">
+                        <h4><i class="fa-solid fa-lightbulb text-gold"></i> คำแนะนำและข้อคิดเตือนใจ (Advice)</h4>
+                        <p id="modalCardAdvice">...</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- โหลดข้อมูลไพ่ก่อน และโหลดตรรกะระบบตามหลัง -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
